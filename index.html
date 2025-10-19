@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confetti animation</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="hero">
+        <button class="btn" id="btn">Click here!
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </div>
+
+    <script>
+    const btn = document.getElementById("btn");
+    const spans = btn.querySelectorAll("span");
+
+    btn.onclick = function() {
+      for (let span of spans) {
+        // Remove any old colors first
+        span.classList.remove("color1", "color2", "color3", "color4", "color5");
+
+        // Randomly assign one of the 5 colors
+        const colorClass = "color" + Math.ceil(Math.random() * 5);
+        span.classList.add(colorClass);
+
+        // Start animation
+        span.classList.add("anim");
+      }
+
+      // Remove animation after 0.5s
+      setTimeout(() => {
+        for (let span of spans) {
+          span.classList.remove("anim");
+        }
+      }, 500);
+    };
+  </script>
+</body>
+</html>
